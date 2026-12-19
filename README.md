@@ -2,11 +2,14 @@
 
 A full-stack social feed and profile application built with React, Material UI (MUI), Node.js, Express, and MongoDB Atlas.
 
-## Live Links
+## Live Links & Submission Details
 
 - **Frontend (Netlify):** https://social-media-feed-zk21.netlify.app/
 - **Backend API (Render):** https://taskplanet-social-api-q3co.onrender.com
 - **API Health Check:** https://taskplanet-social-api-q3co.onrender.com/api/health
+- **GitHub Public Repo:** https://github.com/Its-Vaibhav-2005/Social-Media-Feed
+- **MongoDB Atlas (Cluster / DB):** `taskplanetcluster.m3whwej.mongodb.net` / database `taskplanet` (`Users`, `Posts` collections)
+  - Connection string format: `mongodb+srv://<username>:<password>@taskplanetcluster.m3whwej.mongodb.net/?retryWrites=true&w=majority` *(credentials are intentionally omitted from this public repository for security)*
 
 *(Note: The backend runs on Render's free tier, so the first request after inactivity may take 30 to 50 seconds to wake up.)*
 
