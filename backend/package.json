@@ -1,0 +1,21 @@
+{
+  "name": "taskplanet-social-backend",
+  "version": "1.0.0",
+  "description": "Express + MongoDB API for the TaskPlanet Social feed",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check-db": "node src/scripts/checkDb.js",
+    "seed": "node src/scripts/seed.js",
+    "seed-more": "node src/scripts/seedMore.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.15.0"
+  }
+}
