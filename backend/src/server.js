@@ -8,24 +8,29 @@ const postRoutes = require("./routes/postRoutes");
 
 const app = express();
 
-const allowedOrigins = CLIENT_ORIGIN.split(",")
-  .map((origin) => origin.trim().replace(/\/$/, ""))
+const DEFAULT_ALLOWED_ORIGINS = ["https://social-media-feed-zk21.netlify.app"];
+
+const envOrigins = CLIENT_ORIGIN.split(",")
+  .map((origin) => origin.trim().replace(/^['"]|['"]$/g, "").replace(/\/+$/, ""))
   .filter(Boolean);
+
+const allowedOrigins = [...new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins])];
 
 app.use(
   cors({
     origin(origin, callback) {
       if (!origin) return callback(null, true);
-      const normalized = origin.replace(/\/$/, "");
+      const normalized = origin.trim().replace(/\/+$/, "");
       if (
         allowedOrigins.includes("*") ||
         allowedOrigins.includes(normalized) ||
+        /^https:\/\/[a-z0-9-]+--social-media-feed-zk21\.netlify\.app$/i.test(normalized) ||
         /^http:\/\/localhost:\d+$/.test(normalized) ||
         /^http:\/\/127\.0\.0\.1:\d+$/.test(normalized)
       ) {
         return callback(null, true);
       }
-      return callback(new Error("Origin not allowed by CORS."));
+      return callback(null, false);
     },
     credentials: false,
   })
